@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: admin-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/admin_dev
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER:http://localhost:8081/realms/admin-realm}
+          jwk-set-uri: ${KEYCLOAK_JWKS:http://localhost:8081/realms/admin-realm/protocol/openid-connect/certs}
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
